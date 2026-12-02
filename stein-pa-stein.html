@@ -884,8 +884,8 @@ document.addEventListener('keydown',e=>{if(S.tab!=='ov'||e.metaKey||e.ctrlKey||e
 // Exercises follow the Arbeidsbok's tasks for each chapter. Sentences are written for this page.
 const WB=WBDATA;
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -897,6 +897,16 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 1:[
+ {"s0":"A","id":"1n1","wb":"Oppg. 1","title":"Hva ser dere?","kind":"book","page":"8","instr":"Se på bildet på kapittelets første side i arbeidsboka. Snakk sammen: Hvor er personene, og hva holder de på med? Hva tror dere de sier?","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"A","id":"1n5","wb":"Oppg. 5","title":"Finn på nettet","kind":"write","instr":"Avisteksten i tekstboka gir råd til folk som vil starte egen bedrift. Søk på nettet etter flere slike råd. Skriv ned de tre beste rådene du fant, og hvor du fant dem. Fortell gjerne til de andre.","words":["et råd","å starte for seg selv","en bedrift","kunder","et budsjett","jeg fant"]},
+ {"s0":"E","id":"1n27","wb":"Oppg. 27","title":"Drømmer og planer","kind":"write","instr":"Muntlig: Se på bildet på side 8. Hva snakker personene om, og hvilke drømmer har de? Fortell så om dine egne drømmer og planer. Skriv stikkord her før dere snakker sammen.","words":["jeg drømmer om","jeg har lyst til å","jeg har tenkt å","jeg skal","om noen år","i framtida"]},
+ {"s0":"E","id":"1n28","wb":"Oppg. 28","title":"En samtale","kind":"write","instr":"Rollespill i grupper på tre: Én er Gunnar, én er Sara og én er Tove (fra kapittel 1 i tekstboka). Fortell hverandre om ønskene og planene dere har. Skriv stikkord for rollen din her.","words":["jeg ønsker","jeg planlegger","jeg vil","kanskje","neste år","hva med deg"]},
+ {"s0":"E","id":"1n29","wb":"Oppg. 29","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 1 som du synes er viktige å huske. Skriv en setning med hvert ord. Forklar dem etterpå for en annen i klassen.","words":["å drive","en kiosk","å utvide","en drøm","en plan"]},
+ {"s0":"E","id":"1n30","wb":"Oppg. 30","title":"Presenter i klassen","kind":"write","instr":"Forbered en kort presentasjon om hjemlandet ditt eller et land du kjenner godt. Velg ett eller to temaer. Skriv bare stikkord, og snakk fritt uten å lese fra et manus.","words":["ligger","klima","natur","språk","kjente steder","folk"]},
+ {"s0":"F","id":"1n31","wb":"Oppg. 31","title":"Skriv om bildet","kind":"write","instr":"Se på bildet på side 8 i arbeidsboka. Skriv en tekst om hva du ser, og hva personene gjør.","words":["på bildet ser jeg","til venstre","til høyre","i midten","de holder på med","kanskje"]},
+ {"s0":"F","id":"1n33","wb":"Oppg. 33","title":"Mine planer","kind":"write","instr":"Skriv om hva du har lyst til å gjøre i framtida: jobb, utdanning, bolig, reiser eller noe annet.","words":["jeg har lyst til å","jeg skal","jeg kommer til å","om fem år","først","etterpå"]},
+ {"s0":"G","id":"1n34","wb":"Oppg. 34","title":"Hvilket yrke har de?","kind":"book","page":"23","instr":"Lytt til lydfila og koble hver person til riktig yrke.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"1n35","wb":"Oppg. 35","title":"Hva sier de?","kind":"book","page":"23","instr":"Lytt til dialogene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'1x2',wb:'Oppg. 2',title:'Spørreord',kind:'gap',instr:'Sett inn riktig spørreord. Du kan bruke ordene flere ganger.',bank:['hva','hvor','hvem','hvorfor','hvilke','hvordan','når'],reuse:true,
   items:[{b:'',a:'Hvordan',e:' har du det? – Fint, takk.'},{b:'',a:'Hva',e:' heter du? – Jeg heter Leila.'},{b:'',a:'Hvor',e:' bor du? – I Drammen.'},{b:'',a:'Når',e:' begynner kurset? – Klokka ni.'},{b:'',a:'Hvem',e:' bor du sammen med? – Med søsteren min.'},{b:'',a:'Hvorfor',e:' lærer du norsk? – Fordi jeg vil studere her.'},{b:'',a:'Hvilke',e:' språk snakker du? – Arabisk og engelsk.'},{b:'',a:'Hvor',e:' lenge har du bodd her? – I to år.'},{b:'',a:'Hva',e:' slags planer har du? – Jeg vil starte egen bedrift.'}]},
  {s0:'A',id:'1x3',wb:'Oppg. 3',title:'Spør og fortell',kind:'type',instr:'Sett sammen ordene til setninger. Begynn med stor bokstav.',
@@ -933,6 +943,15 @@ const WBX={
   items:[{c:'jobbe',b:'Nå ',a:'jobber',e:' jeg på en kafé.'},{c:'jobbe',b:'Jeg skal ',a:'jobbe',e:' her et år til.'},{c:'jobbe',b:'Jeg har ',a:'jobbet',e:' som servitør før.'},{c:'bli',b:'Han ',a:'blir',e:' ferdig med skolen til sommeren.'},{c:'bli',b:'Det kommer til å ',a:'bli',e:' fint, tror han.'},{c:'gå',b:'Når ',a:'gikk',e:' du på norskkurs? – I 2019.'},{c:'gå',b:'Når ',a:'går',e:' du på norskkurs? – Hver mandag.'}]},
 ],
 2:[
+ {"s0":"A","id":"2n1","wb":"Oppg. 1","title":"Hva skjer?","kind":"book","page":"26","instr":"Se på bildene på kapittelets første side i arbeidsboka. Snakk sammen: Hva ser dere? Hvordan viser bildene en ny start?","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"A","id":"2n2","wb":"Oppg. 2","title":"Hva gjør du?","kind":"write","instr":"a) Hva gjør du når du ikke forstår et ord i en tekst? b) Hva sier du når du ikke forstår det en person sier? Skriv noen strategier og uttrykk, og diskuter med andre i klassen.","words":["jeg slår opp","i ordboka","jeg gjetter","Kan du gjenta?","Kan du snakke langsommere?","Hva betyr"]},
+ {"s0":"E","id":"2n25","wb":"Oppg. 25","title":"Å flytte","kind":"write","instr":"Muntlig: Hvordan har det vært å flytte til et nytt land? Hva har vært fint, og hva har vært vanskelig? Skriv stikkord og fortell.","words":["det var fint å","det var vanskelig å","i begynnelsen","etter hvert","jeg savnet","nå"]},
+ {"s0":"E","id":"2n26","wb":"Oppg. 26","title":"Å lære norsk","kind":"write","instr":"Muntlig: Hvordan lærer du deg norsk? Har du gode råd til andre? Skriv tre råd og fortell hverandre.","words":["jeg hører på","jeg leser","jeg snakker med","et godt råd er","hver dag","det hjelper"]},
+ {"s0":"E","id":"2n27","wb":"Oppg. 27","title":"Hva betyr det?","kind":"write","instr":"Skriv ned noen ord og uttrykk du vil snakke om. Les dem høyt i gruppa. De andre spør hva ordene betyr, med uttrykk som «Kan du gjenta?» og «Hva betyr det?». Forklar ordene for hverandre.","words":["Unnskyld?","Kan du gjenta?","Hva betyr det?","Hvordan staver du det?","Er det det samme som"]},
+ {"s0":"F","id":"2n29","wb":"Oppg. 29","title":"En historie","kind":"write","instr":"Velg ett av bildene på side 26 i arbeidsboka og skriv en historie. Hvem er personene? Hva gjør de, og hva vil de gjøre?","words":["en dag","plutselig","han/hun bestemte seg for","etterpå","til slutt","drømmen var"]},
+ {"s0":"F","id":"2n31","wb":"Oppg. 31","title":"Å starte på nytt","kind":"write","instr":"Skriv om hva som kan være positivt og hva som kan være vanskelig når man flytter til et nytt sted eller et nytt land.","words":["en fordel","en ulempe","på den ene siden","på den andre siden","nye venner","å savne"]},
+ {"s0":"G","id":"2n32","wb":"Oppg. 32","title":"Hvordan lærer de seg norsk?","kind":"book","page":"39","instr":"Lytt og kryss av for riktig svar for hver person.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"2n33","wb":"Oppg. 33","title":"Utvandringen fra Norge","kind":"book","page":"39","instr":"Lytt og kryss av for riktig eller galt.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'2x3',wb:'Oppg. 3',title:'Ord fra teksten',kind:'gap',instr:'Sett inn ord fra teksten om Hamid og Gunnar.',bank:['sammen','singel','forelsket','slutt','kjent','venner','nettverk'],
   items:[{b:'Bor du fortsatt ',a:'sammen',e:' med Nora?'},{b:'Nei, jeg er ',a:'singel',e:' nå.'},{b:'Var du ikke veldig ',a:'forelsket',e:' i henne?'},{b:'Jo, men det ble ',a:'slutt',e:'.'},{b:'Er det lett å bli ',a:'kjent',e:' med folk her?'},{b:'Ja, jeg har mange ',a:'venner',e:' her.'},{b:'Og jeg har fått et stort ',a:'nettverk',e:'.'}]},
  {s0:'A',id:'2x4',wb:'Oppg. 4',title:'Finn på nettet',kind:'write',instr:'Finn ut hvilke fritidstilbud det er i kommunen der du bor. Må du søke for å bli medlem? Koster det noe? Skriv kort om ett tilbud.',words:['kommunen','fritidstilbud','medlem','koster','gratis','melde seg på','trening']},
@@ -993,6 +1012,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;
@@ -1986,8 +2006,8 @@ document.addEventListener('keydown',e=>{if(S.tab!=='ov'||e.metaKey||e.ctrlKey||e
 // Exercises follow the Arbeidsbok's tasks for each chapter. Sentences are written for this page.
 const WB=WBDATA;
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -1999,6 +2019,14 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 3:[
+ {"s0":"A","id":"3n1","wb":"Oppg. 1","title":"Undervisning","kind":"book","page":"42","instr":"Se på bildene på kapittelets første side og snakk sammen: Hva ser dere, og hva gjør personene?","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"A","id":"3n12","wb":"Oppg. 12","title":"Å være ung","kind":"book","page":"49","instr":"Se på tegneserien i arbeidsboka og snakk sammen om det som skjer.","why":"Oppgaven bygger på en tegneserie i boka."},
+ {"s0":"E","id":"3n26","wb":"Oppg. 26","title":"Snakk om Darian og Amalie","kind":"write","instr":"Muntlig i to grupper: Gruppe 1 forteller det de vet om Darian, gruppe 2 om Amalie (tekstene i kapittel 3). Skriv stikkord om personen din.","words":["han/hun går på","han/hun liker","han/hun synes at","familien","skolen","framtida"]},
+ {"s0":"E","id":"3n27","wb":"Oppg. 27","title":"Presentasjon i klassen","kind":"write","instr":"Søk opp Lånekassen på nettet. Forbered en kort presentasjon om hvilke muligheter voksne har til å få lån og stipend til utdanning. Skriv stikkord her.","words":["Lånekassen","et lån","et stipend","å søke","voksne","utdanning"]},
+ {"s0":"E","id":"3n29","wb":"Oppg. 29","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 3 som du synes er viktige å huske. Skriv en setning med hvert ord, og diskuter i par hva de betyr.","words":["en utdanning","videregående","å søke","et fag","selvstendig"]},
+ {"s0":"F","id":"3n30","wb":"Oppg. 30","title":"Skolen","kind":"write","instr":"Skriv om en skole du har gått på: Hva slags skole var det, og hvor lenge gikk du der? Hvordan var lærerne og elevene? Hvilke fag likte du, og hvilke likte du ikke?","words":["jeg gikk på","i ... år","lærerne var","favorittfaget mitt","jeg likte ikke","vi pleide å"]},
+ {"s0":"G","id":"3n33","wb":"Oppg. 33","title":"Sett kryss","kind":"book","page":"59","instr":"Hør på dialogene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"3n34","wb":"Oppg. 34","title":"Lytt og sett kryss","kind":"book","page":"59","instr":"Lytt og kryss av for riktig eller galt.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'3x2',wb:'Oppg. 2',title:'Hva betyr det for deg?',kind:'write',instr:'Hvilke tanker får du når du leser ordene? Skriv noen ord eller setninger til hvert av dem.',words:['skole','lærer','matematikk','gymnastikk','karakterer','privatskole','skolemat']},
  {s0:'A',id:'3x3',wb:'Oppg. 3',title:'Synonymer: Amalie og farmor',kind:'gap',instr:'Sett inn et ord med samme betydning som ordet i grått.',
   items:[{c:'spesielt',b:'Det er ',a:'ekstra|særlig',e:' hyggelig her i dag.'},{c:'uten stress',b:'Vi kan snakke sammen i ',a:'ro og fred|fred og ro',e:'.'},{c:'virker',b:'Du ',a:'ser',e:' litt trøtt ut.'},{c:'trøtt',b:'Jeg er litt ',a:'sliten',e:' i dag.'},{c:'trives',b:'Jeg ',a:'har det',e:' godt på skolen.'},{c:'uro',b:'Det er lite ',a:'bråk',e:' i klassen.'},{c:'er for lat til',b:'Han ',a:'gidder ikke',e:' å jobbe.'},{c:'fri, uavhengig',b:'Han virker ikke så ',a:'selvstendig',e:'.'},{c:'skjulte',b:'Han ',a:'gjemte',e:' seg bak ei dør.'}]},
@@ -2032,6 +2060,16 @@ const WBX={
   items:[{c:'en by',b:'Jeg har bodd i mange ',a:'byer',e:'.'},{c:'en by',b:'Denne ',a:'byen',e:' er den hyggeligste.'},{c:'ei jente',b:'Jeg er mye sammen med ei ',a:'jente',e:' fra Hellas.'},{c:'ei jente',b:'Det er også to ',a:'jenter',e:' fra Syria i klassen.'},{c:'en lærer',b:'På skolen vår er det åtte ',a:'lærere',e:'.'},{c:'en lærer',b:'',a:'Læreren',e:' min hjelper oss mye.'},{c:'et barn',b:'Tomas har to ',a:'barn',e:'.'},{c:'et barn',b:'Jeg kjenner begge ',a:'barna',e:' til Tomas.'}]},
 ],
 4:[
+ {"s0":"A","id":"4n1","wb":"Oppg. 1","title":"Hva ser dere?","kind":"book","page":"62","instr":"Se på bildene på kapittelets første side. Hvilke familiesituasjoner ser dere? Hvordan har personene det? Hvordan ser en vanlig familie ut for deg?","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"A","id":"4n4","wb":"Oppg. 4","title":"Lag spørsmål","kind":"write","instr":"Lag spørsmål til teksten «Da bestemor og bestefar var unge» i tekstboka, og still dem til hverandre. Bruk ulike spørreord (hva, hvorfor, hvor, når), og lag også ett eller to spørsmål som begynner med verbet.","words":["Hva","Hvorfor","Hvor","Når","Hvem","Bodde"]},
+ {"s0":"E","id":"4n26","wb":"Oppg. 26","title":"På kjøkkenet","kind":"book","page":"74","instr":"Se på bildet av kjøkkenet i arbeidsboka. Hva gjør de voksne, barna og dyrene? Kjenner dere igjen en slik situasjon?","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"E","id":"4n27","wb":"Oppg. 27","title":"Familien min","kind":"write","instr":"Muntlig: Hvor viktig er familie og slekt i land du kjenner? Fortell om familien din. Har du familie i Norge? Hvordan holder du kontakt med familie i andre land? Skriv stikkord.","words":["familien min","slekta","vi holder kontakt","på video","besteforeldre","søsken"]},
+ {"s0":"E","id":"4n28","wb":"Oppg. 28","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 4 som du synes er viktige å huske. Skriv en setning med hvert, og diskuter i par hva de betyr.","words":["en skilsmisse","et samliv","å ta seg av","en generasjon","å flytte sammen"]},
+ {"s0":"E","id":"4n29","wb":"Oppg. 29","title":"Presenter i klassen","kind":"write","instr":"Forbered en kort presentasjon om en person du ser opp til. Hvor er personen fra? Lever hun eller han i dag? Hvorfor beundrer du personen? Skriv stikkord.","words":["jeg ser opp til","hun/han er fra","hun/han har","jeg beundrer","fordi","et forbilde"]},
+ {"s0":"F","id":"4n30","wb":"Oppg. 30","title":"Skriv om bildet","kind":"write","instr":"Se på kjøkkenbildet i arbeidsboka (oppgave 26) og lag en historie til det. Hvem er personene, og hva gjør de? Hvordan ser det ut på kjøkkenet?","words":["på kjøkkenet","mens","plutselig","moren/faren","barna","til slutt"]},
+ {"s0":"F","id":"4n31","wb":"Oppg. 31","title":"Familien","kind":"write","instr":"Skriv om familien din eller om en vanlig familie i et land du kjenner godt. Hvor mange generasjoner bor sammen? Hvem passer barna? Hvem gjør hva hjemme?","words":["generasjoner","bor sammen","passer barna","lager mat","tjener penger","besteforeldrene"]},
+ {"s0":"G","id":"4n33","wb":"Oppg. 33","title":"Lytt på meldingene","kind":"book","page":"75","instr":"Lytt på meldingene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"4n34","wb":"Oppg. 34","title":"Lytt og sett kryss","kind":"book","page":"75","instr":"Lytt og kryss av for riktig eller galt.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'4x2',wb:'Oppg. 2',title:'Familietyper',kind:'match',instr:'Hva betyr ordene?',pairs:[['kjernefamilie','mor, far og barn'],['storfamilie','flere generasjoner som bor sammen'],['ektepar','to som er gift'],['samboere','to som bor sammen uten å være gift'],['alenemor','mor som bor alene med barna'],['bonusfar','mannen eller samboeren til mora di']]},
  {s0:'A',id:'4x3',wb:'Oppg. 3',title:'Familierelasjoner',kind:'match',instr:'Hvem er hvem?',pairs:[['pappas far','bestefaren min'],['mammas bestemor','oldemora mi'],['pappas søster','tanta mi'],['mammas bror','onkelen min'],['mannen til søstera mi','svogeren min'],['sønnen til tanta mi','fetteren min'],['dattera til broren min','niesa mi'],['kona til broren min','svigerinna mi'],['dattera til sønnen min','barnebarnet mitt'],['sønnen til søstera mi','nevøen min']]},
  {s0:'A',id:'4x5',wb:'Oppg. 5',title:'Finn verbene',kind:'gap',instr:'Verbene står i preteritum i teksten om besteforeldrene. Hva heter de i infinitiv?',
@@ -2086,6 +2124,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;
@@ -3099,8 +3138,8 @@ document.addEventListener('keydown',e=>{if(S.tab!=='ov'||e.metaKey||e.ctrlKey||e
 // Exercises follow the Arbeidsbok's tasks for each chapter. Sentences are written for this page.
 const WB=WBDATA;
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -3112,6 +3151,19 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 5:[
+ {"s0":"A","id":"5n1","wb":"Oppg. 1","title":"Hva skjer her?","kind":"book","page":"78","instr":"Se på bildet på kapittelets første side. Hva ser dere, og hva gjør personene? Fortell hverandre.","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"A","id":"5n4","wb":"Oppg. 4","title":"Før og nå","kind":"write","instr":"Les teksten med sparetips i tekstboka. Fortell hva Jakob, Miriam og Anders sier: Hva gjorde de før, og hva gjør de nå? Skriv stikkord eller korte setninger.","words":["før","nå","pleide å","sparer","kjøper","bruker mindre"]},
+ {"s0":"A","id":"5n7","wb":"Oppg. 7","title":"Annonser","kind":"tf","instr":"Les annonsen: «Ryddesalg lørdag kl. 10–14 i Storgata 12. Barnesykkel 20 tommer, barneseng uten madrass, to kjøkkenstoler, ny kaffetrakter, bokhylle i eik, dameboblejakke str. 40 og mange leker. Bare kontant eller Vipps. Spørsmål? Ring 412 33 210.» Er påstandene riktige eller gale? Spill etterpå et rollespill der én ringer og spør om varene.","items":[{"s":"Salget er på en lørdag.","a":true},{"s":"Salget varer hele dagen.","a":false,"w":"Det varer fra 10 til 14."},{"s":"Barnesenga selges med madrass.","a":false,"w":"Den er uten madrass."},{"s":"Kaffetrakteren er ny.","a":true},{"s":"Bokhylla er laget av eik.","a":true},{"s":"Du kan betale med kort.","a":false,"w":"Bare kontant eller Vipps."},{"s":"Det er klær til salgs.","a":true}]},
+ {"s0":"A","id":"5n10","wb":"Oppg. 10","title":"Lån i banken","kind":"write","instr":"Hvilke regler gjelder når man skal låne penger til bolig i Norge? Hvordan er det i andre land du kjenner? Skriv stikkord og diskuter.","words":["et boliglån","egenkapital","renter","å betale ned","banken krever","i mitt land"]},
+ {"s0":"A","id":"5n12","wb":"Oppg. 12","title":"Beskriv rommene","kind":"book","page":"83","instr":"Se på bildene av de to rommene og beskriv dem. Hvilket rom liker du best, og hvorfor? Hvem tror du bor der?","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"C","id":"5n18","wb":"Oppg. 18","title":"Sett inn adjektivene i riktig form","kind":"gap","instr":"Skriv adjektivet i riktig form.","items":[{"c":"gammel","b":"Huset vi kjøpte, er ganske ","a":"gammelt","e":"."},{"c":"ny","b":"Vi trenger et ","a":"nytt","e":" kjøleskap."},{"c":"liten","b":"Barna sover i to ","a":"små","e":" rom."},{"c":"dyr","b":"Leilighetene i sentrum er veldig ","a":"dyre","e":"."},{"c":"lys","b":"Vi vil gjerne ha et ","a":"lyst","e":" soverom."},{"c":"pen","b":"Hun har ei ","a":"pen","e":" stue med store vinduer."},{"c":"moderne","b":"Badet er helt ","a":"moderne","e":"."},{"c":"stor","b":"Forskjellene mellom leilighetene er ","a":"store","e":"."}]},
+ {"s0":"C","id":"5n20","wb":"Oppg. 20","title":"Adjektiv","kind":"gap","instr":"Skriv adjektivet i bestemt form.","items":[{"c":"ny","b":"Vi flytter inn i den ","a":"nye","e":" leiligheten i mai."},{"c":"liten","b":"Det ","a":"lille","e":" rommet blir kontor."},{"c":"gammel","b":"Hvor skal vi sette de ","a":"gamle","e":" stolene?"},{"c":"stor","b":"Jeg liker det ","a":"store","e":" vinduet i stua."},{"c":"liten","b":"De ","a":"små","e":" barna sover allerede."},{"c":"hvit","b":"Den ","a":"hvite","e":" sofaen får lett flekker."},{"c":"billig","b":"Vi kjøpte det ","a":"billige","e":" bordet på et loppemarked."},{"c":"fin","b":"Takk for den ","a":"fine","e":" gaven!"}]},
+ {"s0":"E","id":"5n25","wb":"Oppg. 25","title":"Hva foretrekker du?","kind":"write","instr":"Muntlig i grupper: Hvordan vil du bo? Eie eller leie? Alene eller sammen med andre? I byen eller nær naturen? Bruk uttrykk som binder argumentene sammen.","words":["for det første","for det andre","dessuten","i tillegg","likevel","et annet poeng er"]},
+ {"s0":"E","id":"5n26","wb":"Oppg. 26","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 5 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["et budsjett","en inntekt","å spare","et lån","en visning"]},
+ {"s0":"E","id":"5n27","wb":"Oppg. 27","title":"Finn på nettet","kind":"write","instr":"Søk etter boliger til salgs der du bor. Er det mange eller få? Hva slags boliger fant du, og hvordan er prisene? Skriv ned det du fant og hvilke nettsider du brukte.","words":["til salgs","en enebolig","en leilighet","prisen er","kvadratmeter","jeg fant"]},
+ {"s0":"E","id":"5n28","wb":"Oppg. 28","title":"Presenter i klassen","kind":"write","instr":"Forbered en kort presentasjon av et byggverk du liker, for eksempel en moderne bygning, en borg, en kirke, en moské eller et tempel. Hvor ligger det, og hvordan kjenner du til det?","words":["byggverket ligger i","det ble bygd","det er kjent for","jeg liker det fordi","arkitekten","i dag"]},
+ {"s0":"G","id":"5n32","wb":"Oppg. 32","title":"Hvorfor flyttet de?","kind":"book","page":"92","instr":"Les alternativene i arbeidsboka, hør på dialogene og skriv inn riktig nummer.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"5n33","wb":"Oppg. 33","title":"Sett kryss","kind":"book","page":"92","instr":"Hør på dialogene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'5x2',wb:'Oppg. 2',title:'Dialog: Tove og Lasse',kind:'write',instr:'Lag en dialog mellom Tove og Lasse med stikkordene: kjøpe elbil? – har ikke råd – kan planlegge bedre – bør kjøpe ny bolig – spare litt ekstra – trenger vi bil? – redd for nye lån – litt pessimistisk? Skriv hele setninger.',words:['Lasse:','Tove:','elbil','råd','planlegge','spare','lån','pessimistisk']},
  {s0:'A',id:'5x3',wb:'Oppg. 3',title:'Synonymer',kind:'gap',instr:'Skriv ord som betyr omtrent det samme som ordet i grått.',
   items:[{c:'drøfte',b:'Jeg har noe jeg vil ',a:'diskutere',e:' med deg.'},{c:'skifte',b:'Jeg vil gjerne ',a:'bytte',e:' ut sofaen i stua.'},{c:'behøver',b:'Hvorfor det? Vi ',a:'trenger',e:' ikke en ny sofa.'},{c:'lite plass',b:'Jo. Det er ',a:'trangt',e:' i stua.'},{c:'nok penger',b:'Vi har ikke ',a:'råd',e:' til nye møbler nå.'},{c:'bruke mindre penger',b:'Vær litt grei, da! Vi kan ',a:'spare',e:', kan vi ikke?'},{c:'bra for miljøet',b:'Det er ikke ',a:'miljøvennlig',e:' å kjøpe så mange nye ting.'}]},
@@ -3143,6 +3195,15 @@ const WBX={
   items:[{s:'Jeg traff en venn.',l:'',a:['Jeg traff en gammel venn']},{s:'Hun solgte huset.',l:'',a:['Hun solgte det gamle huset']},{s:'De hadde mange bøker.',l:'',a:['De hadde mange gamle bøker']},{s:'Han besøkte foreldrene sine.',l:'',a:['Han besøkte de gamle foreldrene sine']}]},
 ],
 6:[
+ {"s0":"A","id":"6n1","wb":"Oppg. 1","title":"Teknologi og kommunikasjon","kind":"book","page":"95","instr":"Se på bildene på kapittelets første side. Hva skjer? Hva er bra og mindre bra med slik kommunikasjon?","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"E","id":"6n20","wb":"Oppg. 20","title":"Snakk om bildet","kind":"book","page":"105","instr":"Se på bildet i arbeidsboka og snakk sammen om det.","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"E","id":"6n22","wb":"Oppg. 22","title":"Presenter i klassen","kind":"write","instr":"Vis eksempler på nettsider som gir god informasjon, og som du stoler på. Forklar hvorfor du stoler på dem. Skriv stikkord.","words":["en nettside","en kilde","pålitelig","å stole på","oppdatert","offentlig"]},
+ {"s0":"E","id":"6n23","wb":"Oppg. 23","title":"Hva er et godt liv?","kind":"write","instr":"Muntlig: Hva gjør et liv godt å leve? Hva er viktig for deg? Skriv stikkord før dere snakker sammen.","words":["det viktigste for meg","helse","familie og venner","en meningsfull jobb","fritid","trygghet"]},
+ {"s0":"E","id":"6n24","wb":"Oppg. 24","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 6 som du synes er viktige å huske. Skriv en setning med hvert, og diskuter hva de betyr.","words":["sosiale medier","en kilde","å kommentere","informasjon","kritikk"]},
+ {"s0":"F","id":"6n25","wb":"Oppg. 25","title":"Skriv om bildet","kind":"write","instr":"Skriv tankene dine om bildet i oppgave 20 i arbeidsboka.","words":["på bildet","jeg tror","det minner meg om","kanskje","jeg synes","fordi"]},
+ {"s0":"G","id":"6n28","wb":"Oppg. 28","title":"Sett kryss","kind":"book","page":"106","instr":"Hør på dialogene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"6n29","wb":"Oppg. 29","title":"Sett kryss","kind":"book","page":"107","instr":"Lytt og kryss av for hva personen gjør til ulike tider på dagen.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"6n30","wb":"Oppg. 30","title":"Sett kryss","kind":"book","page":"107","instr":"Lytt og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'6x2',wb:'Oppg. 2',title:'Kan vi ikke snakke sammen?',kind:'type',instr:'Skriv ordene i riktig rekkefølge.',
   items:[{s:'kan – legge – han – ikke   (… bort telefonen)',l:'Linda spør Frode om',a:['han ikke kan legge']},{s:'prate – de – kan   (… sammen)',l:'slik at',a:['de kan prate']},{s:'alltid – ser – han   (… på telefonen)',l:'Hun er lei av at',a:['han alltid ser']},{s:'meldingene – sine – han – sjekker',l:'Frode mener at de kan prate selv om',a:['han sjekker meldingene sine']},{s:'han – ikke – alltid – ser   (… på telefonen)',l:'Dessuten sier han at',a:['han ikke alltid ser']},{s:'opp – gir – Linda',l:'Til slutt',a:['gir Linda opp']},{s:'ham – vil – tekste – hun   (… i stedet)',l:'Hun sier at',a:['hun vil tekste ham']}]},
  {s0:'A',id:'6x3b',wb:'Oppg. 3b',title:'Verb eller substantiv',kind:'gap',instr:'Skriv verbet eller substantivet i riktig form.',
@@ -3199,6 +3260,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;
@@ -4534,8 +4596,8 @@ const WB={
   words:['Søknad på stilling som','annonsen','søker','erfaring','utdanning','motivert','egenskaper','samarbeide','positivt svar','Vennlig hilsen','Vedlegg']},
 ]};
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -4547,6 +4609,13 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 7:[
+ {"s0":"A","id":"7n1","wb":"Oppg. 1","title":"Hva skjer her?","kind":"book","page":"112","instr":"Se på bildene på kapittelets første side. Hva gjør personene, og hvordan har de det? Kjenner dere igjen situasjonene?","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"A","id":"7n3","wb":"Oppg. 3","title":"Les teksten og svar på spørsmålene","kind":"write","instr":"Les teksten om Sara på apoteket i tekstboka (s. 100–101). Svar med hele setninger: 1) Hvilken jobb har Sara? 2) Hvem kommer innom, og hvorfor? 3) Hva er Pari bekymret for? 4) Hvordan er Sara og Darian forskjellige? 5) Hva holder Darian på med på fritidsklubben?","words":["Sara jobber","Pari kommer","hun er bekymret for","forskjellige","Darian spiller","fordi"]},
+ {"s0":"E","id":"7n24","wb":"Oppg. 24","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 7 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["barneoppdragelse","å bekymre seg","en fritidsklubb","å ha tillit til","grenser"]},
+ {"s0":"F","id":"7n26","wb":"Oppg. 26","title":"Skriv om bildet","kind":"write","instr":"Velg ett av bildene på side 112 i arbeidsboka. Skriv om hva du ser, hva personene gjør, og hvordan de har det.","words":["på bildet","barnet","foreldrene","ser ut til å","kanskje","jeg tror"]},
+ {"s0":"G","id":"7n29","wb":"Oppg. 29","title":"Hva bør man lære barnet?","kind":"book","page":"126","instr":"Seks personer sier hva de mener det er viktig å lære barn. Lytt og skriv riktig nummer foran hver mening.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"7n30","wb":"Oppg. 30","title":"Hva slags aktiviteter driver han med?","kind":"book","page":"126","instr":"Lytt og kryss av for riktig eller galt.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"7n31","wb":"Oppg. 31","title":"Lytt og skriv korte svar","kind":"book","page":"126","instr":"Lytt og skriv hva personen gjør hver dag i uka.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'7x2',wb:'Oppg. 2',title:'Hva betyr disse uttrykkene?',kind:'match',instr:'Trykk på et uttrykk, så på betydningen.',pairs:[['en deltidsjobb','en jobb der du ikke jobber full tid'],['smertestillende tabletter','tabletter som tar bort smerte'],['tannverk','vondt i en tann'],['eksem','tørr og rød hud som klør']]},
  {s0:'A',id:'7x4',wb:'Oppg. 4',title:'Preposisjoner',kind:'gap',instr:'Sett inn riktig preposisjon. Prøv først uten å se i tekstboka.',bank:['på','med','til','i','for','av','om'],reuse:true,
   items:[{b:'Sara jobber ',a:'på',e:' et apotek.'},{b:'Hun liker å snakke ',a:'med',e:' kunder.'},{b:'Mora hennes venter ',a:'til',e:' Sara blir ferdig.'},{b:'De spiser lunsj ',a:'på',e:' en kafé i nærheten.'},{b:'Det går fint ',a:'med',e:' studiene.'},{b:'Foreldrene er skeptiske ',a:'til',e:' planene hennes.'},{b:'De er bekymret ',a:'for',e:' sønnen sin.'},{b:'Han burde konsentrere seg ',a:'om',e:' skolearbeidet.'},{b:'Darian spiller ',a:'i',e:' et band på klubben.'},{b:'Foreldrene bør snakke ',a:'med',e:' sønnen sin, ikke bare til ham.'}]},
@@ -4569,6 +4638,14 @@ const WBX={
   items:[{c:'pen',b:'Når er det ',a:'penest',e:' her, om våren eller om høsten?'},{c:'pen',b:'Jeg synes høsten er ',a:'penere',e:' enn våren.'},{c:'pen',b:'Når været er ',a:'pent',e:', kan man se så mange'},{c:'pen',b:'man kan se så mange ',a:'pene',e:' farger.'},{c:'stor',b:'Jeg har kjøpt et ',a:'stort',e:' eple til deg.'},{c:'stor',b:'Kan du ikke kjøpe en ',a:'stor',e:' sjokolade også?'},{c:'stor',b:'Jeg skal kjøpe den ',a:'største',e:' sjokoladen jeg finner.'},{c:'liten',b:'Jeg har sett på to ',a:'små',e:' leiligheter.'},{c:'liten',b:'Den ',a:'minste',e:' av leilighetene var bare 29 m².'},{c:'liten',b:'Den er faktisk ',a:'mindre',e:' enn den jeg har nå.'}]},
 ],
 8:[
+ {"s0":"A","id":"8n1","wb":"Oppg. 1","title":"Hva ser dere?","kind":"book","page":"129","instr":"Se på bildet på kapittelets første side og snakk sammen om det dere ser.","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"A","id":"8n10","wb":"Oppg. 10","title":"Spørsmål til teksten","kind":"write","instr":"Les intervjuet i barnehagen i tekstboka (s. 120–121). Svar med hele setninger: 1) Hvor kommer Darian fra? 2) Hvorfor sluttet han på skolen? 3) Hva er han god til? 4) Hva synes han er vanskelig? 5) Hva mener han at musikk og språk har med hverandre å gjøre?","words":["Darian er født","han sluttet fordi","han er flink til","han synes","musikk","språk"]},
+ {"s0":"A","id":"8n13","wb":"Oppg. 13","title":"Lag spørsmål","kind":"write","instr":"Les teksten om hvor jobbene er (tekstboka s. 122). Lag minst fem spørsmål til teksten og still dem til en annen i klassen.","words":["Hvor","Hvilke","Hvorfor","Hvor mange","Hva","Er det"]},
+ {"s0":"E","id":"8n29","wb":"Oppg. 29","title":"Å søke jobb","kind":"write","instr":"Muntlig: Fortell om en jobb du har hatt eller har søkt. Hvordan fant du jobben, og hvordan gikk søknadsprosessen? Skriv stikkord.","words":["jeg søkte på","en stillingsannonse","et intervju","en CV","jeg fikk","arbeidsgiveren"]},
+ {"s0":"E","id":"8n30","wb":"Oppg. 30","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 8 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["en søknad","et jobbintervju","erfaring","en arbeidsgiver","å være motivert"]},
+ {"s0":"E","id":"8n31","wb":"Oppg. 31","title":"Presenter i klassen","kind":"write","instr":"Forbered en kort presentasjon om et yrke du synes er interessant. Hva gjør man i jobben? Hvilken utdanning trengs? Vil det være bruk for yrket i framtida?","words":["i dette yrket","man må","utdanning","arbeidstid","lønn","i framtida"]},
+ {"s0":"G","id":"8n35","wb":"Oppg. 35","title":"Hvordan beskriver de seg selv?","kind":"book","page":"141","instr":"Hør hva personene sier om seg selv, og skriv riktig tall foran adjektivet som passer.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"8n36","wb":"Oppg. 36","title":"Hvilken jobb har de?","kind":"book","page":"141","instr":"Seks personer forteller om jobbene sine. Lytt og skriv riktig tall ved riktig yrke.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'8x3',wb:'Oppg. 3',title:'Parsetninger',kind:'gap',instr:'Skriv et uttrykk slik at setningene betyr omtrent det samme.',
   items:[{o:'For det meste er jeg hjemme.',b:'',a:'Stort sett',e:' er jeg hjemme.'},{o:'Jeg greier ikke å samle tankene mine.',b:'Jeg synes det er vanskelig å ',a:'konsentrere',e:' meg.'},{o:'Jeg har gått uten arbeid i 12 måneder.',b:'Jeg har vært ',a:'arbeidsledig',e:' i et år nå.'},{o:'Jeg er nervøs for tida som kommer.',b:'Jeg er ',a:'bekymret',e:' for framtida.'},{o:'Kan du være litt mindre abstrakt?',b:'Kan du være litt mer ',a:'konkret',e:'?'}]},
  {s0:'A',id:'8x4',wb:'Oppg. 4',title:'Arbeid-',kind:'gap',instr:'Lag sammensatte ord som begynner med arbeid.',
@@ -4615,6 +4692,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;
@@ -5896,8 +5974,8 @@ const WB={
   words:['kosthold','allsidig','yndlingsrett','mye','mange','noe','noen','holde meg i form','trene','sunn','pleier å']},
 ]};
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -5909,6 +5987,12 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 9:[
+ {"s0":"A","id":"9n4","wb":"Oppg. 4","title":"Beskriv bildet","kind":"book","page":"146","instr":"Se på bildet i arbeidsboka og beskriv det. Hvor mange ord fra ordrammen i tekstboka finner dere?","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"B","id":"9n11","wb":"Oppg. 11","title":"Om 17. mai","kind":"write","instr":"Les teksten om 17. mai i tekstboka. Lag fem spørsmål til teksten og still dem til hverandre.","words":["Hvorfor","Hva","Hvem","Hvordan","Når","Hvor"]},
+ {"s0":"E","id":"9n25","wb":"Oppg. 25","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 9 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["en tradisjon","å feire","en bunad","en høytid","kultur"]},
+ {"s0":"F","id":"9n28","wb":"Oppg. 28","title":"Viktige tradisjoner","kind":"write","instr":"Skriv om én eller flere tradisjoner som har betydd mye for deg. Hvorfor er de viktige? Har du tatt dem med deg da du flyttet?","words":["en tradisjon","vi pleier å","hvert år","det betyr mye for meg","fordi","her i Norge"]},
+ {"s0":"G","id":"9n30","wb":"Oppg. 30","title":"Hva sier de?","kind":"book","page":"157","instr":"Hør på dialogene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"9n31","wb":"Oppg. 31","title":"Hva er kultur for deg?","kind":"book","page":"157","instr":"Seks personer sier hva de forbinder med kultur. Lytt og skriv riktig tall foran hvert alternativ.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'9x1',wb:'Oppg. 1',title:'Er dette kultur?',kind:'write',instr:'Hva er det første du tenker på når du hører ordet «kultur»? Skriv noen setninger.',words:['Jeg tenker på','For meg er kultur','Jeg mener at kultur','Kultur har mye å gjøre med','En viktig del av kulturen er']},
  {s0:'A',id:'9x2',wb:'Oppg. 2',title:'Verb',kind:'gap',instr:'Sett inn verbene i riktig form.',bank:['kjenner','finne ut','vokste','opp','påvirket','bestemte','lurer på','fortelle'],
   items:[{b:'Jeg ',a:'kjenner',e:' deg ikke så godt,'},{b:'men nå vil jeg prøve å ',a:'finne ut',e:' mer om deg.'},{b:'Hvor ',a:'vokste',e:' du opp,'},{b:'og hvordan har oppveksten ',a:'påvirket',e:' deg?'},{b:'Når ',a:'bestemte',e:' du deg for å flytte hit?'},{b:'Jeg ',a:'lurer på',e:' også hvordan du har det i dag.'},{b:'Kan du ',a:'fortelle',e:' meg litt om det?'}]},
@@ -5933,6 +6017,12 @@ const WBX={
   items:[{c:'spise',b:'Vi er vant ',a:'til å spise',e:' indisk mat.'},{c:'bli',b:'Jeg går på norskkurs ',a:'for å bli',e:' bedre i norsk.'},{c:'feire',b:'Jeg har lyst ',a:'til å feire',e:' nasjonaldagen.'},{c:'dra',b:'Jeg har bestemt meg ',a:'for å dra',e:' til sentrum.'},{c:'snakke',b:'De fikk ikke lov ',a:'til å snakke',e:' sitt eget språk.'},{c:'forstå',b:'',a:'For å forstå',e:' dette må du lese litt historie.'}]},
 ],
 10:[
+ {"s0":"A","id":"10n1","wb":"Oppg. 1","title":"Hva ser dere?","kind":"book","page":"160","instr":"Se på bildet på kapittelets første side og snakk sammen: Hva gjør personene?","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"A","id":"10n11","wb":"Oppg. 11","title":"Hva skjer her?","kind":"book","page":"165","instr":"Se på bildene i arbeidsboka. Hvilken beskjed har jenta fått? Lag gjerne en samtale mellom far og datter.","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"E","id":"10n27","wb":"Oppg. 27","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 10 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["et kosthold","sunn","en fastlege","å trene","smittevern"]},
+ {"s0":"F","id":"10n29","wb":"Oppg. 29","title":"Skriv om bildet","kind":"write","instr":"Se på bildet på side 160 i arbeidsboka. Skriv om hva du ser og hva personene gjør.","words":["på bildet","de spiser","de trener","kanskje","det ser ut som","jeg tror"]},
+ {"s0":"G","id":"10n32","wb":"Oppg. 32","title":"Hvor skal de?","kind":"book","page":"173","instr":"Hør på dialogene og skriv tallet på hver dialog ved riktig sted.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"10n33","wb":"Oppg. 33","title":"Hvilke råd får han?","kind":"book","page":"173","instr":"Lytt og kryss av for riktig eller galt.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'10x4',wb:'Oppg. 4',title:'Navn på matvarer',kind:'pick',instr:'Hva slags matvare er det?',
   items:[{t:'Lam er {kjøtt|fisk|frukt|grønnsaker|belgfrukter}.'},{t:'Kiwi er {frukt|kjøtt|fisk|grønnsaker|belgfrukter}.'},{t:'Sild er {fisk|kjøtt|frukt|grønnsaker|belgfrukter}.'},{t:'Erter er {belgfrukter|grønnsaker|frukt|kjøtt|fisk}.'},{t:'Auberginer er {grønnsaker|frukt|kjøtt|fisk|belgfrukter}.'},{t:'Brokkoli er {grønnsaker|frukt|kjøtt|fisk|belgfrukter}.'},{t:'Mandarin er {frukt|grønnsaker|kjøtt|fisk|belgfrukter}.'},{t:'Kalv er {kjøtt|fisk|frukt|grønnsaker|belgfrukter}.'},{t:'Makrell er {fisk|kjøtt|frukt|grønnsaker|belgfrukter}.'},{t:'Bønner er {belgfrukter|grønnsaker|frukt|kjøtt|fisk}.'}]},
  {s0:'A',id:'10x5',wb:'Oppg. 5',title:'Best før eller siste forbruksdag?',kind:'tf',instr:'«Siste forbruksdag» står på mat som kan bli farlig, som rå kylling og pølser. Ikke spis den etter datoen. «Best før» står på mat som mel og hermetikk. Den er ofte god etter datoen: se, lukt og smak.',
@@ -5981,6 +6071,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;
@@ -6972,8 +7063,8 @@ document.addEventListener('keydown',e=>{if(S.tab!=='ov'||e.metaKey||e.ctrlKey||e
 // Exercises follow the Arbeidsbok's tasks for each chapter. Sentences are written for this page.
 const WB=WBDATA;
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -6985,6 +7076,14 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 11:[
+ {"s0":"A","id":"11n9","wb":"Oppg. 9","title":"Tekst","kind":"write","instr":"Les teksten om forbruk og livskvalitet i tekstboka (s. 163) igjen. Skriv fire–fem setninger med dine egne ord om hva teksten sier om forbruk, grasrotbevegelser og livskvalitet.","words":["forbruket","når folk","grasrotbevegelser","forskerne","livskvalitet","miljøet"]},
+ {"s0":"E","id":"11n23","wb":"Oppg. 23","title":"Diskuter","kind":"write","instr":"Bruk fantasien: Dere skal flytte til en ny planet med samme natur som jorda og starte et nytt liv der. Hva vil dere gjøre annerledes enn menneskene har gjort på jorda? Skriv stikkord.","words":["vi vil ikke","i stedet","fornybar energi","å ta vare på","forurensning","regler"]},
+ {"s0":"E","id":"11n24","wb":"Oppg. 24","title":"Presenter i klassen","kind":"write","instr":"Forbered en kort presentasjon om et aktuelt miljøtema. Skriv stikkord.","words":["temaet mitt er","problemet er","årsaken","løsningen","klimaendringer","vi kan"]},
+ {"s0":"E","id":"11n25","wb":"Oppg. 25","title":"Navn","kind":"write","instr":"Tekstboka siterer Fridtjof Nansen og Gro Harlem Brundtland. Del gruppa i to: Halvparten finner informasjon om Nansen, den andre om Brundtland. Skriv det du fant ut, og fortell.","words":["født","kjent for","polarforsker","statsminister","miljø","fikk"]},
+ {"s0":"E","id":"11n26","wb":"Oppg. 26","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 11 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["et utslipp","forbruk","å resirkulere","klima","bærekraftig"]},
+ {"s0":"F","id":"11n27","wb":"Oppg. 27","title":"Skriv om bildet","kind":"write","instr":"Se på plakatene på kapittelets første side i arbeidsboka. Skriv hva du tenker om dem.","words":["plakaten viser","budskapet er","jeg er enig","jeg synes","miljø","klima"]},
+ {"s0":"G","id":"11n30","wb":"Oppg. 30","title":"Sett kryss","kind":"book","page":"190","instr":"Lytt og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"11n31","wb":"Oppg. 31","title":"Hva gjør de?","kind":"book","page":"191","instr":"Kryss av for hva hver person gjør for miljøet mens du lytter.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'11x1',wb:'Oppg. 1',title:'Hva forteller plakatene?',kind:'write',instr:'Plakatene sier «Vi har bare én klode. Det er vi som skal overta» og «Redd klimaet! Vi har ingen planet B!». Hva mener du om budskapet?',words:['Plakaten sier at','klode','klimaet','unge','framtida','Jeg synes']},
  {s0:'A',id:'11x2',wb:'Oppg. 2',title:'Kjøpe nye klær?',kind:'gap',instr:'Fyll ut slik at meningen blir som i tekstboka.',
   items:[{b:'Tidligere har Amalie ønsket seg ',a:'nye klær',e:'.'},{b:'Men nå har hun ',a:'ombestemt',e:' seg.'},{b:'Hun sier at hun ',a:'ikke trenger',e:' nye klær.'},{b:'Klesindustrien slipper ut ',a:'mer',e:' klimagasser enn skips- og flytrafikken.'},{b:'Når fabrikkene produserer klær, slipper de ut ',a:'forurenset',e:' vann.'},{b:'Amalie synes det er vanskelig når de voksne ikke tar problemene ',a:'alvorlig',e:'.'}]},
@@ -7031,6 +7130,9 @@ const WBX={
   items:[{s:'Kraftig uvær kommer ofte.',l:'Det',a:['kommer ofte kraftig uvær']},{s:'Store forandringer skjer.',l:'Det',a:['skjer store forandringer']},{s:'Å kjøpe brukte klær er bra for miljøet.',l:'Det',a:['er bra for miljøet å kjøpe brukte klær']},{s:'Å bruke ren energi er et mål.',l:'Det',a:['er et mål å bruke ren energi']},{s:'At temperaturen stiger, er et faktum.',l:'Det',a:['er et faktum at temperaturen stiger']},{s:'De rike landene slipper ut mest klimagasser.',l:'Det',a:['er de rike landene som slipper ut mest klimagasser']},{s:'Politikerne må finne nye løsninger.',l:'Det',a:['er politikerne som må finne nye løsninger']}]},
 ],
 12:[
+ {"s0":"E","id":"12n20","wb":"Oppg. 20","title":"Snakk om bildet","kind":"book","page":"203","instr":"Se på bildet i arbeidsboka. Hva skjer? Hvem er personene, og hvordan har de det?","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"E","id":"12n23","wb":"Oppg. 23","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 12 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["en velferdsstat","omsorg","en egenandel","en fastlege","likestilling"]},
+ {"s0":"G","id":"12n27","wb":"Oppg. 27","title":"Les tekstene. Lytt og sett kryss","kind":"book","page":"205","instr":"Les oppgavetekstene i arbeidsboka, lytt til telefonsvareren og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'12x1',wb:'Oppg. 1',title:'Hvem har ansvaret?',kind:'pick',instr:'Hvem har vanligvis ansvaret for at det blir gjort?',
   items:[{t:'Brøyting av kommunale veier: {kommunen|staten|privatpersoner}.'},{t:'Undervisning i grunnskolen: {kommunen|privatpersoner|familien}.'},{t:'Gjenvinningsstasjonen: {kommunen|staten|familien}.'},{t:'Sykehusene: {staten|kommunen|privatpersoner}.'},{t:'Fastlegekontoret: {kommunen|staten|familien}.'}]},
  {s0:'A',id:'12x2',wb:'Oppg. 2',title:'Vokabular: Foreldrepenger',kind:'gap',instr:'Skriv ord fra teksten som betyr omtrent det samme som ordet i grått.',
@@ -7090,6 +7192,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;
@@ -8137,8 +8240,8 @@ document.addEventListener('keydown',e=>{if(S.tab!=='ov'||e.metaKey||e.ctrlKey||e
 // Exercises follow the Arbeidsbok's tasks for each chapter. Sentences are written for this page.
 const WB=WBDATA;
 // ==WBX-ENGINE==
-const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,T:6};
-const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',T:'Test etter kapittel '+ch})[k];
+const SECORD={A:0,B:1,C:2,D:3,E:4,F:5,G:6,T:7};
+const SECNAME=(k,ch)=>({A:'A · Ord og uttrykk',B:'B · Les og forstå',C:'C · Grammatikk',D:'D · Uttale',E:'E · Muntlig',F:'F · Skriftlig',G:'G · Lytteoppgaver',T:'Test etter kapittel '+ch})[k];
 function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
   L.forEach(x=>{if(x.sec)cur=/^Test/.test(x.sec)?'T':x.sec[0];if(!x._s)x._s=cur});
   X[ch].forEach(x=>{x._s=x.s0||'C';L.push(x)});
@@ -8150,6 +8253,14 @@ function mergeWB(W,X){for(const ch in X){const L=W[ch]||(W[ch]=[]);let cur='A';
 // ==WBX==
 const WBX={
 13:[
+ {"s0":"A","id":"13n1","wb":"Oppg. 1","title":"Hva viser bildet?","kind":"book","page":"209","instr":"Se på bildene på kapittelets første side og fortell hva som skjer.","why":"Oppgaven bygger på bilder i boka."},
+ {"s0":"A","id":"13n4","wb":"Oppg. 4","title":"Spørsmål til teksten","kind":"write","instr":"Les stillingsannonsen «Ny medarbeider søkes» i tekstboka. Svar med hele setninger: 1) Hvilke dager og tider skal den nye medarbeideren jobbe? 2) Hvilke oppgaver får hun eller han? 3) Hva krever Gunnar? 4) Hvordan kan man få vite mer om stillingen?","words":["den nye medarbeideren","skal jobbe","oppgavene er","Gunnar krever","man kan ringe","erfaring"]},
+ {"s0":"C","id":"13n20","wb":"Oppg. 20","title":"Sammensatte ord","kind":"type","instr":"Lag ett sammensatt ord av forklaringen. Skriv bare ordet (uten artikkel).","items":[{"s":"en bil for en stor familie","l":"","a":["familiebil"]},{"s":"en bil som går på strøm","l":"","a":["elbil","elektrisk bil"]},{"s":"sko man bruker om vinteren","l":"","a":["vintersko"]},{"s":"sko man løper med","l":"","a":["løpesko","joggesko"]},{"s":"ei seng for barn","l":"","a":["barneseng"]},{"s":"en hage der barn leker og lærer","l":"","a":["barnehage"]},{"s":"en klubb for ungdom","l":"","a":["ungdomsklubb"]},{"s":"en skole for ungdom mellom 13 og 16 år","l":"","a":["ungdomsskole"]}]},
+ {"s0":"E","id":"13n28","wb":"Oppg. 28","title":"Et jobbintervju","kind":"write","instr":"Rollespill i par: a) Lag et intervju mellom en arbeidsgiver og en søker som skryter altfor mye av seg selv. b) Lag et nytt intervju der søkeren er altfor beskjeden og passiv. Velg jobb selv, og skriv stikkord til begge versjonene.","words":["Hvorfor søker du","Hva er dine sterke sider","jeg er best","jeg vet ikke","erfaring","Har du noen spørsmål"]},
+ {"s0":"E","id":"13n29","wb":"Oppg. 29","title":"Presenter i klassen","kind":"write","instr":"Forklar hva HMS er, og hvilken rolle verneombudet har på en arbeidsplass. Skriv stikkord.","words":["HMS står for","helse","miljø","sikkerhet","verneombudet","arbeidsplassen"]},
+ {"s0":"F","id":"13n30","wb":"Oppg. 30","title":"Fortell om tegningen","kind":"write","instr":"Se på tegningen i oppgave 26 i arbeidsboka og skriv om den.","words":["på tegningen","sjefen","den ansatte","det morsomme er","jeg tror","kanskje"]},
+ {"s0":"G","id":"13n33","wb":"Oppg. 33","title":"Hva gjør de?","kind":"book","page":"224","instr":"Lytt og skriv riktig nummer under bildene.","why":"Oppgaven trenger lydfila og bildene i boka."},
+ {"s0":"G","id":"13n34","wb":"Oppg. 34","title":"Sett kryss","kind":"book","page":"224","instr":"Hør på dialogene og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'13x2',wb:'Oppg. 2',title:'Vokabular: Verneombud',kind:'gap',instr:'Skriv ord fra teksten som betyr omtrent det samme som ordet i grått.',
   items:[{c:'trøtt',b:'Jeg føler meg ganske ',a:'sliten',e:'.'},{c:'anstrengende',b:'Det har vært en ',a:'slitsom',e:' dag.'},{c:'veldig godt',b:'Det er ',a:'deilig',e:' å slappe av litt.'},{c:'hendt',b:'Det har ',a:'skjedd',e:' mye i det siste.'},{c:'veldig ofte',b:'Jeg må ',a:'stadig',e:' gå på nye møter.'},{c:'til nå',b:'',a:'Hittil',e:' har jeg ikke løst problemene.'},{c:'slappe av',b:'Nå må du prøve å ',a:'ta det med ro',e:'.'},{c:'fortelle',b:'Du må ',a:'si fra',e:' hvis det er noe jeg kan gjøre.'}]},
  {s0:'A',id:'13x3',wb:'Oppg. 3',title:'Problem, jobb, ansatt',kind:'gap',instr:'Skriv ordet i riktig form.',
@@ -8196,6 +8307,16 @@ const WBX={
   items:[{c:'en norsklærer',b:'Det er åtte ',a:'norsklærere',e:' på skolen.'},{c:'en norsklærer',b:'',a:'Norsklærerne',e:' på skolen kommer fra mange ulike steder.'},{c:'en norsklærer',b:'',a:'Norsklæreren',e:' min er fra Bergen.'},{c:'en jobbsøknad',b:'Jeg har sendt mange ',a:'jobbsøknader',e:'.'},{c:'en jobbsøknad',b:'Jeg har bare fått svar på noen av ',a:'jobbsøknadene',e:'.'},{c:'en sommerjobb',b:'Det er ikke så mange ledige ',a:'sommerjobber',e:' i år.'},{c:'en sommerjobb',b:'Jeg håper jeg kan få den samme ',a:'sommerjobben',e:' som i fjor.'}]},
 ],
 14:[
+ {"s0":"A","id":"14n3","wb":"Oppg. 3","title":"Fyll ut","kind":"write","instr":"Les teksten «Ikke bare olje?» i tekstboka. Fullfør setningene med dine egne ord, slik at de passer med teksten: 1) Jeg lurer på hvordan Norge skal … 2) Før vi fant olje, levde vi av … 3) Oljeindustrien har gitt oss … 4) Mange liker ikke … 5) Turister kommer hit for å …","words":["inntekter","kompetanse","vindturbiner","naturen","i framtida","å ta vare på"]},
+ {"s0":"B","id":"14n5","wb":"Oppg. 5","title":"Fyll ut","kind":"write","instr":"Les teksten «Fiskere, bønder og sjømenn» i tekstboka. Fullfør setningene med dine egne ord: 1) Mennene fisket eller jobbet i skogen, mens kvinnene … 2) For lenge siden begynte Norge å … 3) Fisk er fortsatt … 4) En annen viktig ressurs var … 5) Skip trengtes for å …","words":["gården","eksportere","tømmer","en viktig eksportvare","frakte","handel"]},
+ {"s0":"B","id":"14n10","wb":"Oppg. 10","title":"Fyll ut","kind":"write","instr":"Les teksten om industrien på 1800-tallet i tekstboka. Fullfør setningene med dine egne ord: 1) På 1800-tallet var det mange … 2) Arbeidet på fabrikkene var … 3) Da arbeiderne organiserte seg, … 4) Barn under 12 år … 5) Etter hvert ble Norge …","words":["fabrikker","tungt","farlig","fagforeninger","åtte timers arbeidsdag","velferdsstat"]},
+ {"s0":"C","id":"14n22","wb":"Oppg. 22","title":"Finn feilen","kind":"error","instr":"Hver setning har én feil. Trykk på det feile ordet.","items":[{"t":["Når","landet","ble","selvstendig?"],"bad":1,"fix":"(Når ble landet selvstendig?)","why":"I spørsmål med spørreord kommer verbet før subjektet."},{"t":["Hun","vil","studere","økonomisk."],"bad":3,"fix":"(økonomi)","why":"Etter studere trenger vi et substantiv: økonomi."},{"t":["Mange","indiske","lager","gode","filmer."],"bad":1,"fix":"(indere)","why":"Folk fra India heter indere. Indisk er et adjektiv."},{"t":["Det","politiske","i","landet","er","vanskelig."],"bad":1,"fix":"(Politikken)","why":"Vi trenger substantivet politikken, ikke adjektivet."},{"t":["Vi","spiste","tradisjonell","norske","mat."],"bad":3,"fix":"(norsk)","why":"Mat er et entallsord uten bestemt form: tradisjonell norsk mat."}]},
+ {"s0":"E","id":"14n25","wb":"Oppg. 25","title":"Snakk om bildene","kind":"write","instr":"Muntlig: Hva er det beste med ferie, og hva er det beste med arbeid? Hva ville du savnet mest uten jobb? Hvor lang ferie vil du helst ha? Skriv stikkord.","words":["det beste med ferie","det beste med jobb","kolleger","å slappe av","jeg ville savnet","uker"]},
+ {"s0":"E","id":"14n26","wb":"Oppg. 26","title":"Presenter i klassen","kind":"write","instr":"Velg et land og finn ut hvilke næringer som er viktigst der. Forbered en kort presentasjon med stikkord.","words":["den viktigste næringen","jordbruk","industri","turisme","eksport","mange jobber i"]},
+ {"s0":"E","id":"14n28","wb":"Oppg. 28","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 14 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["en næring","eksport","en ressurs","industri","oljefondet"]},
+ {"s0":"F","id":"14n30","wb":"Oppg. 30","title":"Viktige næringer","kind":"write","instr":"Skriv om de viktigste næringene i et land du kjenner. Er jordbruk viktig, og hva dyrker de? Hva slags industri finnes? Hva med turisme?","words":["jordbruk","de dyrker","industrien","turisme","eksporterer","mange jobber i"]},
+ {"s0":"G","id":"14n32","wb":"Oppg. 32","title":"Sett kryss for riktig svar","kind":"book","page":"242","instr":"Lytt og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"14n33","wb":"Oppg. 33","title":"Sett kryss mens du hører","kind":"book","page":"243","instr":"Lytt og kryss av mens du hører.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'14x1',wb:'Oppg. 1',title:'Utbygging eller natur?',kind:'write',instr:'Ofte er det konflikter mellom jordbruk og industri, eller mellom urørt natur og utbygging. Hva skal man legge vekt på? Bruk ord som arbeidsplasser, transport, landbruk, lokal mat, ren luft, friluftsliv, turisme.',words:['arbeidsplasser','natur','turisme','ren luft','økonomi','Jeg mener','På den ene siden','På den andre siden']},
  {s0:'A',id:'14x2',wb:'Oppg. 2',title:'Antonymer: Ikke bare olje',kind:'gap',instr:'Skriv ordet med motsatt betydning.',
   items:[{c:'utgifter',b:'Norge har store ',a:'inntekter',e:' fra olje og gass.'},{c:'fortida',b:'I ',a:'framtida',e:' må vi finne nye inntektskilder.'},{c:'mer',b:'Vi må satse på næringer som gir ',a:'mindre',e:' utslipp.'},{c:'mye',b:'Mange er bekymret fordi det er ',a:'lite',e:' urørt natur igjen.'},{c:'forurenset',b:'Det er viktig å ta vare på ',a:'ren|urørt',e:' natur.'},{c:'få',b:'Det er ',a:'mange',e:' som ønsker å oppleve fin natur.'},{c:'lite',b:'Naturen betyr ',a:'mye',e:' for meg.'}]},
@@ -8238,6 +8359,13 @@ const WBX={
   items:[{c:'informere',b:'Jeg har fått mye ',a:'informasjon',e:'.'},{c:'ny',b:'Det er mange ',a:'nyheter',e:' på nettet.'},{c:'fattig',b:'Jeg har lest at det er stor ',a:'fattigdom',e:' i noen byer.'},{c:'mulig',b:'Folk må få bedre ',a:'muligheter',e:' til utdanning.'},{c:'kos',b:'Det er ',a:'koselig',e:' å være her.'},{c:'dag',b:'Vi har ',a:'daglig',e:' kontakt på telefon.'},{c:'politikk',b:'Vi har ofte ',a:'politiske',e:' diskusjoner.'},{c:'Polen',b:'Jeg leser ',a:'polske',e:' aviser.'},{c:'Kina',b:'De lager ',a:'kinesisk',e:' mat.'}]},
 ],
 15:[
+ {"s0":"E","id":"15n23","wb":"Oppg. 23","title":"Debatten","kind":"write","instr":"Diskuter påstanden: «I Norge bestemmer kvinner mer enn menn.» Er du enig eller uenig? Skriv argumenter for og mot.","words":["jeg er enig fordi","jeg er uenig fordi","på den ene siden","på den andre siden","likestilling","for eksempel"]},
+ {"s0":"E","id":"15n25","wb":"Oppg. 25","title":"Snakk om bildet","kind":"book","page":"261","instr":"Se på bildet i arbeidsboka og snakk sammen om det.","why":"Oppgaven bygger på et bilde i boka."},
+ {"s0":"E","id":"15n26","wb":"Oppg. 26","title":"Presenter i klassen","kind":"write","instr":"Velg én menneskerettighet som du mener er viktig. Forklar hvorfor, og beskriv hvordan situasjonen er i dag. Skriv stikkord.","words":["retten til","den er viktig fordi","i dag","i mange land","FN","å kjempe for"]},
+ {"s0":"E","id":"15n27","wb":"Oppg. 27","title":"Ord fra teksten","kind":"write","instr":"Skriv ned fem ord eller uttrykk fra kapittel 15 som du synes er viktige å huske. Skriv en setning med hvert, og forklar dem for hverandre.","words":["en rettighet","ytringsfrihet","diskriminering","demokrati","likestilling"]},
+ {"s0":"F","id":"15n29","wb":"Oppg. 29","title":"Menneskerettighetene","kind":"write","instr":"Skriv om hvordan menneskerettighetene blir respektert i et land du kjenner.","words":["menneskerettighetene","ytringsfrihet","religionsfrihet","diskriminering","minoriteter","i praksis"]},
+ {"s0":"G","id":"15n31","wb":"Oppg. 31","title":"Sett kryss","kind":"book","page":"262","instr":"Lytt og kryss av for riktig svar.","why":"Oppgaven trenger lydfila som hører til boka."},
+ {"s0":"G","id":"15n32","wb":"Oppg. 32","title":"Sentrale begreper","kind":"book","page":"262","instr":"Les begrepene i arbeidsboka, lytt på definisjonene og skriv riktig tall ved hvert begrep.","why":"Oppgaven trenger lydfila som hører til boka."},
  {s0:'A',id:'15x1',wb:'Oppg. 1',title:'Hvem skal bestemme?',kind:'write',instr:'Hvilke krav synes du det er riktig å stille til en som skal stemme ved politiske valg? Alder, statsborgerskap, nasjonalitet, kjønn, utdanning, språkkunnskaper?',words:['Jeg mener at','stemmerett','alder','statsborgerskap','krav','rettferdig']},
  {s0:'A',id:'15x2',wb:'Oppg. 2',title:'Sett inn',kind:'gap',instr:'Sett inn ordene fra boksen.',bank:['valg','stemme','velge','stemmerett','partier','representanter'],
   items:[{b:'Når det er ',a:'valg',e:', kan innbyggerne'},{b:'kan innbyggerne ',a:'stemme',e:' på et politisk parti.'},{b:'I Norge kan man ',a:'velge',e:' mellom mange ulike partier.'},{b:'Alle som har ',a:'stemmerett',e:', er med på å bestemme'},{b:'hvilke ',a:'partier',e:' som får plass på Stortinget'},{b:'og hvor mange ',a:'representanter',e:' hvert parti får.'}]},
@@ -8307,6 +8435,7 @@ function renderWorkbook(){
 }
 
 const EX={
+ book(el,x){el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+esc(x.page):''}.</b>${x.why?' '+esc(x.why):''} Skriv svarene dine under «Min bok».</div>`},
  match(el,x,upd){
   let sel=null,done=0;const right=shuffle(x.pairs.map((_,i)=>i));
   el.innerHTML=`<div class="mcols"><div class="mcol">${x.pairs.map((p,i)=>`<button class="mbtn" type="button" data-l="${i}">${esc(p[0])}</button>`).join('')}</div><div class="mcol">${right.map(i=>`<button class="mbtn" type="button" data-r="${i}">${esc(x.pairs[i][1])}</button>`).join('')}</div></div><div class="fb" aria-live="polite"></div><div class="ctr"><button class="btn" type="button" data-reset>Start på nytt</button></div>`;

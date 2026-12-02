@@ -6458,7 +6458,7 @@ window.GP={install(c){ctx=c;
     }}catch(e){}
     return p;
   }
-  const save=()=>{const o={prog:progress()};if(!document.body.classList.contains('home-v')){const x=window.GP&&GP.mode();if(x)o.x=x;else{o.ch=cur();o.tab=curTab();o.x=null}}put(o)};
+  const appSave=()=>{const o={prog:progress()};if(!document.body.classList.contains('home-v')){const x=window.GP&&GP.mode();if(x)o.x=x;else{o.ch=cur();o.tab=curTab();o.x=null}}put(o)};
 
   // ---------- chapter header: back link + title (replaces the old dropdown) ----------
   const brand=app.querySelector('.brand');
@@ -6511,7 +6511,7 @@ window.GP={install(c){ctx=c;
 
   // ---------- routing ----------
   function showHome(first){
-    if(!first)save();
+    if(!first)appSave();
     if('speechSynthesis' in window)try{speechSynthesis.cancel()}catch(e){}
     if(window.GP&&GP.mode())try{window.render()}catch(e){}
     const back=ss(':from');ss(':from',null);
@@ -6521,29 +6521,199 @@ window.GP={install(c){ctx=c;
   function route(){
     const r=parse(location.hash);
     if(r.v==='home'){showHome();return}
-    if(r.v==='ch'&&gidOf(r.ch)!==gid){save();location.reload();return}
+    if(r.v==='ch'&&gidOf(r.ch)!==gid){appSave();location.reload();return}
     document.body.classList.remove('home-v');
     if(r.v==='x'){if(window.GP)GP.open(r.x);else showHome();return}
     goGuide(r.ch,r.tab);chrome();window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route);
   // back to the list: step back in history if we came from it, else open it fresh
-  const toHome=()=>{save();if(ss(':from'))history.back();else{history.pushState(null,'',location.pathname+location.search);route()}};
+  const toHome=()=>{appSave();if(ss(':from'))history.back();else{history.pushState(null,'',location.pathname+location.search);route()}};
   document.getElementById('appBack').onclick=e=>{e.preventDefault();toHome()};
 
   // remember where you are
-  document.addEventListener('click',()=>setTimeout(save,0));
-  window.addEventListener('pagehide',save);
+  document.addEventListener('click',()=>setTimeout(appSave,0));
+  window.addEventListener('pagehide',appSave);
 
   // practice pages (Grammatikk A–Å, Bygg setningen)
   const appGo=(c,t)=>{put({ch:c,tab:t});location.hash='#k'+c+'-'+t};
   if(window.GP)GP.install({appGo,back:{label:'‹ Alle kapitler',go:toHome},onMode:()=>{try{chrome()}catch(e){}}});
 
+  // ---------- shared helpers ----------
+  const H=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.head.insertAdjacentHTML('beforeend',`<style>
+  .ws{margin:0 0 18px;position:relative}
+  .ws-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ws-in{flex:1 1 220px;min-width:0;position:relative}
+  .ws-in input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 36px 11px 38px;-webkit-appearance:none;appearance:none}
+  .ws-in input:focus{outline:3px solid var(--ch);outline-offset:1px;border-color:transparent}
+  .ws-in::before{content:"";position:absolute;left:13px;top:50%;width:13px;height:13px;margin-top:-9px;border:2px solid var(--muted);border-radius:50%}
+  .ws-in::after{content:"";position:absolute;left:25px;top:50%;width:2px;height:7px;margin-top:2px;background:var(--muted);transform:rotate(-45deg)}
+  .ws-x{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);font-size:20px;width:30px;height:30px;border-radius:50%;cursor:pointer}
+  .ws-x[hidden]{display:none}
+  .ws-sug{list-style:none;margin:6px 0 0;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+  .ws-sug[hidden]{display:none}
+  .ws-sug button{display:flex;gap:8px;align-items:baseline;width:100%;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:8px;font:inherit;color:var(--ink);cursor:pointer}
+  .ws-sug button[aria-selected="true"],.ws-sug button:hover{background:var(--ch-soft)}
+  .ws-sug b{font-weight:700}
+  .ws-sug .en{color:var(--muted);font-size:14px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ws-sug small{color:var(--muted);font-size:12px;flex:none}
+  .ws-sug .hint{padding:8px 10px;color:var(--muted);font-size:14px}
+  .ws-sug .hint button{display:inline;width:auto;padding:0;color:var(--ch);font-weight:600;text-decoration:underline}
+  .ws-card{margin-top:10px;padding:14px 16px;background:var(--surface);border:1px solid var(--ch);border-radius:14px}
+  .ws-card h3{font-family:var(--display);font-size:22px;margin:0}
+  .ws-card .cls{color:var(--muted);font-size:13px;font-weight:600;margin-left:6px}
+  .ws-card p{margin:6px 0 0}
+  .ws-card .mt{color:var(--muted);font-size:13px;margin-top:10px}
+  .ws-card .ex{font-style:italic}
+  .ws-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .mb{margin:14px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+  .mb>summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--ink);list-style:none;display:flex;gap:8px;align-items:center}
+  .mb>summary::-webkit-details-marker{display:none}
+  .mb>summary .st{font-weight:500;color:var(--muted);font-size:13px}
+  .mb>summary .st.ok{color:var(--good)}
+  .mb label{display:block;font-size:13px;color:var(--muted);margin:8px 0 6px}
+  .mb textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical;min-height:96px}
+  .mb .dn{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px;margin-top:8px}
+  .mb .dn input{width:20px;height:20px;accent-color:var(--good)}
+  .mbtag{font-size:12px;color:var(--good);font-weight:700;flex:none}
+  .bookonly{padding:12px 14px;background:var(--ch-soft);border-radius:12px;font-size:15px}
+  </style>`);
+
+  // ---------- Min bok: your own answers from the printed workbook ----------
+  const MBK=KEY+':minbok';
+  const mbGet=()=>{try{return JSON.parse(localStorage.getItem(MBK))||{}}catch(e){return{}}};
+  const mbSet=(id,v)=>{const o=mbGet();if(v&&(v.t||v.d))o[id]=v;else delete o[id];try{localStorage.setItem(MBK,JSON.stringify(o))}catch(e){}};
+  try{if(typeof EX!=='undefined'&&!EX.book)EX.book=(el,x)=>{el.innerHTML=`<div class="bookonly"><b>Gjør denne oppgaven i arbeidsboka${x.page?', s. '+H(x.page):''}.</b>${x.why?' '+H(x.why):''} Skriv svarene dine under «Min bok».</div>`}}catch(e){}
+  function addMinBok(){
+    const list=WB[S.ch],mb=mbGet();
+    document.querySelectorAll('#view details.text[data-i]').forEach(d=>{
+      const x=list[+d.dataset.i];if(!x||d.querySelector('.mb'))return;
+      const m=mb[x.id]||{},st=()=>{const v=mbGet()[x.id]||{};return v.d?'<span class="st ok">✓ ferdig i boka</span>':v.t?'<span class="st">svar lagret</span>':''};
+      d.querySelector('.tbody').insertAdjacentHTML('beforeend',`<details class="mb"${x.kind==='book'||m.t||m.d?' open':''}><summary><span aria-hidden="true">📖</span> Min bok ${st()}</summary>
+        <label for="mb-${H(x.id)}">Gjør ${H(x.wb)} i arbeidsboka og skriv svarene dine her, ett per linje. De lagres på denne enheten.</label>
+        <textarea id="mb-${H(x.id)}" rows="4" autocapitalize="off" spellcheck="false" placeholder="1. …">${H(m.t||'')}</textarea>
+        <label class="dn"><input type="checkbox"${m.d?' checked':''}> Ferdig med oppgaven i boka</label></details>`);
+      const box=d.querySelector('.mb'),ta=box.querySelector('textarea'),cb=box.querySelector('input[type=checkbox]');
+      const tag=()=>{const v=mbGet()[x.id]||{};box.querySelector('summary').innerHTML='<span aria-hidden="true">📖</span> Min bok '+st();
+        let t=d.querySelector('summary .mbtag');if(v.d&&!t){d.querySelector('summary .chev').insertAdjacentHTML('beforebegin','<span class="mbtag" title="Ferdig i boka">📖✓</span>')}else if(!v.d&&t)t.remove()};
+      let tm;const keep=()=>mbSet(x.id,{t:ta.value,d:cb.checked});
+      ta.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{keep();tag()},400)};ta.onblur=()=>{keep();tag()};
+      cb.onchange=()=>{keep();tag()};
+      if(m.d)tag();
+    });
+  }
+  if(typeof renderWorkbook==='function'){const o=window.renderWorkbook;window.renderWorkbook=function(){const r=o.apply(this,arguments);try{addMinBok()}catch(e){}return r}}
+
+  // ---------- word search in the Ord tab ----------
+  const fold=s=>String(s||'').toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').replace(/[éèê]/g,'e').replace(/[^a-z0-9 \/-]/g,'').replace(/\s+/g,' ').trim();
+  const bare=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/^(ei\/en|en\/ei|en|ei|et|å)\s+/,'').trim();
+  const qvars=q=>{const f=fold(q).replace(/^(ei\/en|en\/ei|en|ei|et|a)\s+/,'');return [...new Set([f,f.replace(/oe/g,'o').replace(/aa/g,'a')])].filter(Boolean)};
+  const IDX={},TPL={};
+  function grabData(g){
+    if(TPL[g])return TPL[g];
+    const t=document.getElementById(g).innerHTML;
+    // read one object literal (balanced braces, skipping strings) after "const NAME="
+    const grab=name=>{const k='const '+name+'=',i=t.indexOf(k);if(i<0)return{};let p=i+k.length,d=0,q=null;
+      for(;p<t.length;p++){const ch=t[p];if(q){if(ch==='\\')p++;else if(ch===q)q=null;continue}
+        if(ch==='"'||ch==="'"||ch==='`')q=ch;else if(ch==='{'||ch==='[')d++;else if(ch==='}'||ch===']'){d--;if(!d){p++;break}}}
+      try{return Function('return ('+t.slice(i+k.length,p)+')')()}catch(e){return{}}};
+    return TPL[g]={V:grab('VOCAB'),E:grab('EXT')};
+  }
+  function entries(c){
+    if(IDX[c])return IDX[c];
+    let V,E;if(GUIDES[gid].includes(c)){try{V=VOCAB}catch(e){V={}}try{E=EXT}catch(e){E={}}}else{const d=grabData(gidOf(c));V=d.V;E=d.E}
+    const out=[],seen={};
+    const add=o=>{o.b=fold(bare(o.no));o.f=fold(o.no);o.fe=fold(o.en);o.ff=fold(o.forms);const p=seen[o.b+'|'+o.cls];
+      if(p){for(const k of ['ex','fk','forms','en'])if(!p[k]&&o[k])p[k]=o[k];return}seen[o.b+'|'+o.cls]=o;out.push(o)};
+    const Ec=E&&E[c];
+    if(Ec){(Ec.themes||[]).forEach(t=>t.w.forEach(w=>add({no:w[0],cls:w[1],forms:w[2],en:w[3],fk:w[6],ch:c,th:t.no,kk:c+w[0]})));
+      (Ec.uttr||[]).forEach(u=>add({no:u[0],cls:'uttr.',ex:u[1],ch:c,th:'Uttrykk i bruk'}))}
+    ((V&&V[c])||[]).forEach(w=>{const g=w[1],n=/^(en|ei|et)$/.test(g);add({no:n?g+' '+w[0]:w[0],cls:n?'subst.':(g||''),en:w[2],fk:w[3],ex:w[4],ch:c,th:'Kapittelord',kk:c+w[0]})});
+    return IDX[c]=out;
+  }
+  const WS={sc:'ch',sel:null};
+  function find(q){
+    const vs=qvars(q);if(!vs.length)return[];
+    const c0=cur(),pool=WS.sc==='all'?NCH.flatMap(entries):entries(c0);
+    const wb=(s,v)=>(' '+s).includes(' '+v);
+    const res=[];
+    for(const e of pool){let s=0;
+      for(const v of vs){
+        if(e.b===v)s=Math.max(s,100);
+        else if(e.b.startsWith(v))s=Math.max(s,85-Math.min(15,e.b.length-v.length));
+        else if(wb(e.f,v))s=Math.max(s,65);
+        else if(e.fe.split(/[,;]\s*/).some(x=>x.replace(/^to /,'')===v))s=Math.max(s,70);
+        else if(wb(e.fe,v))s=Math.max(s,55);
+        else if(e.f.includes(v))s=Math.max(s,40);
+        else if(wb(e.ff,v))s=Math.max(s,35);
+        else if(v.length>2&&e.fe.includes(v))s=Math.max(s,25);
+      }
+      if(s)res.push([s+(e.ch===c0?3:0),e]);
+    }
+    return res.sort((a,b)=>b[0]-a[0]||a[1].no.length-b[1].no.length).map(x=>x[1]);
+  }
+  function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];
+    for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+  function didYouMean(q){
+    const v=qvars(q)[0];if(!v||v.length<3)return[];
+    const pool=WS.sc==='all'?NCH.flatMap(entries):entries(cur());
+    return pool.map(e=>[Math.min(lev(v,e.b),lev(v,e.b.slice(0,v.length))+1),e]).filter(x=>x[0]<=2).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+  }
+  function wordCard(e){
+    const mine=GUIDES[gid].includes(e.ch);let known=false;try{known=mine&&e.kk&&!!S.known[e.kk]}catch(_){}
+    return `<div class="ws-card"><h3>${H(e.no)}<span class="cls">${H(e.cls)}</span></h3>
+      ${e.forms&&e.forms!=='—'?`<p><b>Bøyning:</b> ${H(e.forms)}</p>`:''}
+      ${e.en?`<p><b>Engelsk:</b> ${H(e.en)}</p>`:''}
+      ${e.fk?`<p><b>Forklaring:</b> ${H(e.fk)}</p>`:''}
+      ${e.ex?`<p class="ex">${H(e.ex)}</p>`:''}
+      <p class="mt">Kapittel ${e.ch} · ${H(TITLES[e.ch])} · ${H(e.th)}</p>
+      <div class="ws-acts"><button class="mini" type="button" data-say>▶ Hør</button>
+      ${mine&&e.kk?`<button class="mini" type="button" data-kan aria-pressed="${known}">${known?'✓ Kan':'Kan'}</button>`:''}
+      ${e.ch!==cur()?`<a class="mini" href="#k${e.ch}-ord" style="text-decoration:none">Åpne kapittel ${e.ch} ›</a>`:''}</div></div>`;
+  }
+  function addSearch(){
+    const view=document.getElementById('view');if(!view||view.querySelector('.ws'))return;
+    const c=cur();
+    view.insertAdjacentHTML('afterbegin',`<div class="ws" role="search">
+      <div class="ws-row"><div class="ws-in"><input type="search" id="wsQ" placeholder="Søk etter et ord – norsk eller engelsk" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Søk i ordlista" aria-controls="wsSug" aria-autocomplete="list"><button class="ws-x" type="button" id="wsX" aria-label="Tøm søket" hidden>×</button></div>
+      <div class="seg" role="group" aria-label="Søk i"><button type="button" data-sc="ch" aria-pressed="${WS.sc==='ch'}">Kapittel ${c}</button><button type="button" data-sc="all" aria-pressed="${WS.sc==='all'}">Alle kapitler</button></div></div>
+      <ul class="ws-sug" id="wsSug" role="listbox" hidden></ul><div id="wsRes"></div></div>`);
+    const q=document.getElementById('wsQ'),sug=document.getElementById('wsSug'),res=document.getElementById('wsRes'),x=document.getElementById('wsX');
+    let list=[],ai=-1;
+    const show=e=>{WS.sel=e;sug.hidden=true;res.innerHTML=wordCard(e);
+      res.querySelector('[data-say]').onclick=()=>{try{speak(e.no.replace(/\/.*$/,''))}catch(_){}};
+      const k=res.querySelector('[data-kan]');if(k)k.onclick=()=>{try{if(S.known[e.kk])delete S.known[e.kk];else S.known[e.kk]=1;save()}catch(_){}const on=!!S.known[e.kk];k.setAttribute('aria-pressed',on);k.textContent=on?'✓ Kan':'Kan'}};
+    const pick=i=>{if(list[i]){q.value=list[i].no;show(list[i])}};
+    const draw=()=>{const v=q.value.trim();x.hidden=!v;res.innerHTML='';ai=-1;
+      if(!v){sug.hidden=true;return}
+      list=find(v).slice(0,8);
+      if(list.length){sug.innerHTML=list.map((e,i)=>`<li><button type="button" role="option" data-i="${i}" aria-selected="false"><b>${H(e.no)}</b><span class="en">${H(e.en||e.fk||'')}</span>${WS.sc==='all'?`<small>Kap. ${e.ch}</small>`:''}</button></li>`).join('')}
+      else{const dm=didYouMean(v);list=dm;
+        sug.innerHTML=`<li class="hint">Ingen treff${WS.sc==='ch'?' i dette kapittelet':''}.${dm.length?' Mente du '+dm.map((e,i)=>`<button type="button" data-i="${i}">${H(e.no)}</button>`).join(', ')+'?':''}${WS.sc==='ch'?' <button type="button" data-all>Søk i alle kapitler</button>':''}</li>`}
+      sug.hidden=false;
+      sug.querySelectorAll('[data-i]').forEach(b=>b.onmousedown=ev=>ev.preventDefault());
+      sug.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+      const all=sug.querySelector('[data-all]');if(all){all.onmousedown=ev=>ev.preventDefault();all.onclick=()=>setSc('all')}};
+    const mark=()=>sug.querySelectorAll('[role=option]').forEach((b,i)=>b.setAttribute('aria-selected',i===ai));
+    q.oninput=draw;
+    q.onkeydown=ev=>{const n=sug.querySelectorAll('[role=option]').length;
+      if(ev.key==='ArrowDown'&&n){ev.preventDefault();ai=(ai+1)%n;mark()}
+      else if(ev.key==='ArrowUp'&&n){ev.preventDefault();ai=(ai-1+n)%n;mark()}
+      else if(ev.key==='Enter'){ev.preventDefault();pick(ai<0?0:ai);q.blur()}
+      else if(ev.key==='Escape'){sug.hidden=true}};
+    q.onfocus=()=>{if(q.value.trim()&&!WS.sel)draw()};
+    x.onclick=()=>{q.value='';WS.sel=null;draw();q.focus()};
+    const setSc=s=>{WS.sc=s;view.querySelectorAll('.ws [data-sc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sc===s));WS.sel=null;if(q.value.trim())draw();q.focus()};
+    view.querySelectorAll('.ws [data-sc]').forEach(b=>b.onclick=()=>setSc(b.dataset.sc));
+  }
+  if(typeof renderVocab==='function'){const o=window.renderVocab;window.renderVocab=function(){const r=o.apply(this,arguments);try{addSearch()}catch(e){}return r}}
+
   // first view
   const r=parse(location.hash);
   if(r.v==='home')showHome(true);
-  else{document.body.classList.remove('home-v');if(r.v==='x'&&window.GP)GP.open(r.x);else{chrome();}}
-  save();
+  else{document.body.classList.remove('home-v');if(r.v==='x'&&window.GP)GP.open(r.x);else{try{if(/^(ord|arbeidsbok)$/.test(curTab()))window.render()}catch(e){}chrome();}}
+  appSave();
 })();
 
 </script>
